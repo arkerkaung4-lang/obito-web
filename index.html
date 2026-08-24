@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obito.com - အရေးပေါ် အသိပညာနှင့် ငလျင်ဘေးအန္တရာယ် ကာကွယ်ရေး</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Myanmar Text', sans-serif; }
+        body { background-color: #f8fafc; color: #1e293b; line-height: 1.7; }
+        
+        /* Navbar */
+        nav { background: #0f172a; color: #fff; padding: 18px 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        nav .logo { font-size: 1.5rem; font-weight: bold; color: #f87171; letter-spacing: 1px; }
+        nav ul { display: flex; list-style: none; gap: 20px; }
+        nav ul li a { color: #cbd5e1; text-decoration: none; font-size: 0.95rem; transition: 0.3s; }
+        nav ul li a:hover { color: #f87171; }
+
+        /* Hero Section */
+        .hero { background: linear-gradient(135deg, #7f1d1d, #991b1b); color: #fff; text-align: center; padding: 60px 20px; }
+        .hero h1 { font-size: 2.2rem; margin-bottom: 12px; color: #fef2f2; }
+        .hero p { font-size: 1.05rem; color: #fca5a5; margin-bottom: 25px; max-width: 650px; margin-left: auto; margin-right: auto; }
+        
+        /* Container */
+        .container { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
+        .section-title { font-size: 1.6rem; margin-bottom: 25px; color: #0f172a; border-left: 5px solid #ef4444; padding-left: 12px; }
+
+        /* Grid Layout for Cards */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
+        .card { background: #fff; border-radius: 10px; padding: 25px; box-shadow: 0 4px 6px rgba(0,0,0,0.04); transition: transform 0.3s, box-shadow 0.3s; border: 1px solid #e2e8f0; display: flex; flex-direction: column; justify-content: space-between; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px rgba(0,0,0,0.08); }
+        .card .badge { display: inline-block; background: #fee2e2; color: #b91c1c; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; margin-bottom: 12px; width: fit-content; }
+        .card h3 { color: #0f172a; margin-bottom: 10px; font-size: 1.25rem; }
+        .card p { color: #64748b; font-size: 0.95rem; margin-bottom: 15px; }
+        .read-btn { background: #dc2626; color: white; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.9rem; transition: background 0.3s; text-align: center; }
+        .read-btn:hover { background: #b91c1c; }
+
+        /* Modal (Popup for Full Article) */
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); backdrop-filter: blur(3px); justify-content: center; align-items: center; padding: 20px; }
+        .modal-content { background: #fff; padding: 30px; border-radius: 12px; max-width: 700px; width: 100%; max-height: 85vh; overflow-y: auto; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); position: relative; animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        .close-btn { position: absolute; right: 20px; top: 15px; font-size: 1.8rem; color: #64748b; cursor: pointer; font-weight: bold; }
+        .close-btn:hover { color: #0f172a; }
+        .modal-title { font-size: 1.5rem; color: #0f172a; margin-bottom: 15px; }
+        .modal-body { color: #334155; font-size: 1.05rem; line-height: 1.8; }
+        .modal-body p { margin-bottom: 15px; }
+        .modal-body ul { margin-left: 20px; margin-bottom: 15px; }
+
+        /* Footer */
+        footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 25px; margin-top: 60px; font-size: 0.9rem; }
+        footer p { margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">Obito.com (Emergency)</div>
+        <ul>
+            <li><a href="#">ပင်မစာမျက်နှာ</a></li>
+            <li><a href="#">ငလျင်ဘေးအန္တရာယ်</a></li>
+            <li><a href="#">အရေးပေါ်အချက်အလက်</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>ငလျင်ဘေးအန္တရာယ် ကာကွယ်ရေးနှင့် အရေးပေါ်လမ်းညွှန်</h1>
+        <p>ငလျင်လှုပ်လာသည့်အခါ အသက်အန္တရာယ် မထိခိုက်စေရန် မည်သို့နေထိုင်ရမည်၊ ဘာများလုပ်ဆောင်ရမည်ကို အသေးစိတ် လေ့လာပါ။</p>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="container">
+        <h2 class="section-title">အရေးပေါ် ငလျင်ဘေး လမ်းညွှန် ဆောင်းပါးများ</h2>
+        
+        <div class="grid">
+            <!-- Card 1 -->
+            <div class="card">
+                <div>
+                    <span class="badge">အရေးပေါ် လုပ်ဆောင်ရန်</span>
+                    <h3>ငလျင်လှုပ်နေစဉ် ဘာလုပ်သင့်သလဲ (Drop, Cover, Hold on)</h3>
+                    <p>ငလျင်စလှုပ်ပြီဆိုတာနဲ့ ထိတ်လန့်မပြေးဘဲ အသက်အန္တရာယ် ကာကွယ်ဖို့ ချက်ချင်းလုပ်ဆောင်ရမယ့် အဓိက နည်းလမ်း ၃ သွယ်။</p>
+                </div>
+                <button class="read-btn" onclick="openArticle('during')">ဆက်ဖတ်ရန် &rarr;</button>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card">
+                <div>
+                    <span class="badge">ကြိုတင်ပြင်ဆင်မှု</span>
+                    <h3>ငလျင်မလှုပ်မီ ကြိုတင်ပြင်ဆင်ထားရမည့် အချက်များ</h3>
+                    <p>မိမိတို့အိမ်နှင့် ရုံးခန်းများတွင် ငလျင်အန္တရာယ်အတွက် မည်သို့ ပြင်ဆင်ထားရမည်၊ အရေးပေါ်အသုံးအဆောင် ဘယ်ဟာတွေ ဆောင်ထားသင့်လဲ။</p>
+                </div>
+                <button class="read-btn" onclick="openArticle('before')">ဆက်ဖတ်ရန် &rarr;</button>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card">
+                <div>
+                    <span class="badge">နောက်ဆက်တွဲ ဘေးကင်းရေး</span>
+                    <h3>ငလျင်လှုပ်ပြီးနောက် ဆောင်ရွက်ရန်နှင့် သတိပြုရန်များ</h3>
+                    <p>ငလျင် ငြိမ်သွားပြီးနောက် နောက်ဆက်တွဲ (Aftershocks) တွေအတွက် ဘယ်လို ဆက်လက်နေထိုင်ရမလဲဆိုတာ လေ့လာပါ။</p>
+                </div>
+                <button class="read-btn" onclick="openArticle('after')">ဆက်ဖတ်ရန် &rarr;</button>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card">
+                <div>
+                    <span class="badge">အရေးပေါ်အိတ်</span>
+                    <h3>အရေးပေါ်ရိက္ခာနှင့် ထောက်ပံ့ပစ္စည်းအိတ် (Emergency Bag) ပြင်ဆင်နည်း</h3>
+                    <p>အရေးပေါ် အခြေအနေကြုံလာရင် ယူဆောင်သွားဖို့ လိုအပ်တဲ့ ရိက္ခာခြောက်၊ ဆေးဝါးနဲ့ အရေးကြီးပစ္စည်းများ ထည့်သွင်းရမည့် အိတ်ပုံစံ။</p>
+                </div>
+                <button class="read-btn" onclick="openArticle('bag')">ဆက်ဖတ်ရန် &rarr;</button>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="card">
+                <div>
+                    <span class="badge">အိမ်တွင်းလုံခြုံရေး</span>
+                    <h3>အိမ်တွင်း ပစ္စည်းများကို ငလျင်ဒဏ်ခံနိုင်အောင် စီစဉ်ခြင်း</h3>
+                    <p>ဗီရိုကြီးများ၊ မှန်ဘီរိုများနဲ့ လျှပ်စစ်ပစ္စည်းများ ပြိုကျမလာအောင် နံရံနှင့် တည်ငြိမ်အောင် မည်သို့ တွဲချိတ်တပ်ဆင်ရမလဲ။</p>
+                </div>
+                <button class="read-btn" onclick="openArticle('home')">ဆက်ဖတ်ရန် &rarr;</button>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="card">
+                <div>
+                    <span class="badge">အထူးသတိပြုရန်</span>
+                    <h3>အပြင်ဘက် (သို့) လမ်းပေါ်ရောက်နေစဉ် ငလျင်လှုပ်လျှင်</h3>
+                    <p>ကားမောင်းနေစဉ်၊ လမ်းလျှောက်နေစဉ် သို့မဟုတ် အထပ်မြင့်တိုက်တွေကြား ရောက်နေချိန် ငလျင်လှုပ်လာရင် ဘယ်နေရာမှာ ခိုလှုံရမလဲ။</p>
+                </div>
+                <button class="read-btn" onclick="openArticle('outside')">ဆက်ဖတ်ရန် &rarr;</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Article Modal Popup -->
+    <div id="articleModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeArticle()">&times;</span>
+            <h2 id="modalTitle" class="modal-title"></h2>
+            <div id="modalBody" class="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Obito.com. All Rights Reserved.</p>
+        <p>Emergency Earthquake Safety Guidelines & Preparedness.</p>
+    </footer>
+
+    <script>
+        // ငလျင်ဘေး ဆောင်းပါး အပြည့်အစုံ ဒေတာများ
+        const articles = {
+            during: {
+                title: "ငလျင်လှုပ်နေစဉ် ဘာလုပ်သင့်သလဲ (Drop, Cover, Hold on)",
+                content: `
+                    <p>ငလျင်စတင်လှုပ်ခါပြီဆိုသည်နှင့် ထိတ်လန့်ပြီး အပြင်သို့ အပြေးအလွှား ထွက်ရန် မကြိုးစားသင့်ပါ။ <strong>"Drop, Cover, and Hold On" (လဲကျပါ၊ ဖုံးကွယ်ပါ၊ ဆုပ်ကိုင်ထားပါ)</strong> ဆိုသည့် ကမ္ဘာ့ស្តង់ដារ အရေးပေါ် နည်းလမ်းကို ချက်ချင်း လိုက်နာပါ -</p>
+                    <p>၁။ <strong>မြေပြင်ပေါ်သို့ ဒူးထောက်ချပါ (Drop):</strong> လဲကျမသွားစေရန်နှင့် တည်ငြိမ်စေရန် ဒူးနှစ်ဖက်ကို မြေပြင်ပေါ်ထောက်၍ ငိုစုံပုံစံနေပါ။<br>
+                    ၂။ <strong>ခေါင်းနှင့် ကိုယ်ကို ကာကွယ်ပါ (Cover):</strong> ခိုင်ခံ့သော စားပွဲခုံ (သို့) ခုတင်အောက်သို့ ဝင်ပါ။ လက်ဖြင့် ခေါင်းနှင့် ဇက်ကြောများကို ကာကွယ်ပါ။<br>
+                    ၃။ <strong>ခိုင်မြဲစွာ ဆုပ်ကိုင်ထားပါ (Hold On):</strong> စားပွဲခုံကို လက်ဖြင့် တင်းတင်းဆုပ်ကိုင်ထားပါ။ ငလျင်ကြောင့် ခုံပါ ရွေ့သွားပါက ခုံနှင့်အတူ လိုက်ပါလှုပ်ရှားကာ ကိုယ်ကို ကာကွယ်ပါ။</p>
+                    <p><strong>မလုပ်ရမည့်အချက်များ -</strong> လှေကားပြေးဆင်းခြင်း၊ဓာတ်လှータ (Elevator) အသုံးပြုခြင်း၊ မှန်ပြတင်းပေါက်များနှင့် ဗီရိုကြီးများအနီးတွင် ရပ်နေခြင်းတို့ကို ရှောင်ကြဉ်ပါ။</p>
+                `
+            },
+            before: {
+                title: "ငလျင်မလှုပ်မီ ကြိုတင်ပြင်ဆင်ထားရမည့် အချက်များ",
+                content: `
+                    <p>ငလျင်သည် အချိန်အခါမရွေး ရုတ်တရက် လှုပ်တတ်သောကြောင့် ကြိုတင်ပြင်ဆင်မှုများ ပြုလုပ်ထားခြင်းဖြင့် အသက်အန္တရာယ်ကို များစွာ ကာကွယ်နိုင်ပါသည် -</p>
+                    <ul>
+                        <li>အိမ်တွင်းရှိ လေးလံသော ပစ္စည်းများ (ဗီရို၊ ရုပ်မြင်သံကြား၊ ရေခဲသေတ္တာ) ကို နံရံနှင့် ခိုင်မြဲစွာ တွဲချိတ်တပ်ဆင်ပါ။</li>
+                        <li>မိသားစုဝင်များနှင့် ငလျင်လှုပ်လာပါက မည်သည့်နေရာတွင် ဆုံတွေ့ကြမည် (Emergency Meeting Point) ကို ကြိုတင် ညှိနှိုင်းသတ်မှတ်ထားပါ။</li>
+                        <li>အရေးပေါ် ဆေးဝါးပစ္စည်းများနှင့် ရိက္ခာထုပ်ကို အသင့်စုဆောင်းထားပါ။</li>
+                        <li>အိမ်ရှိ မီးကြိုးများ၊ ဓာတ်ငွေ့ပိုက်လိုင်းများနှင့် ရေပိုက်လိုင်းများကြံ့ခိုင်မှုကို ပုံမှန်စစ်ဆေးပါ။</li>
+                    </ul>
+                `
+            },
+            after: {
+                title: "ငလျင်လှုပ်ပြီးနောက် ဆောင်ရွက်ရန်နှင့် သတိပြုရန်များ",
+                content: `
+                    <p>ငလျင်ငြိမ်ကျသွားပြီဆိုတိုင်း ချက်ချင်း အလောတကြီး မလှုပ်ရှားသင့်ပါ ပထမဆုံး အောက်ပါအချက်များကို စစ်ဆေးပါ -</p>
+                    <p>• <strong>ထိခိုက်ဒဏ်ရာရမှု စစ်ဆေးခြင်း:</strong> မိမိနှင့် မိသားစုဝင်များတွင် ထိခိုက်ဒဏ်ရာ ရရှိခြင်း ရှိမရှိ စစ်ဆေးကူညီပါ။<br>
+                    • <strong>နောက်ဆက်တွဲ ငလျင်များ (Aftershocks):</strong> ပထမငလျင် ငြိမ်သွားသော်လည်း နောက်ဆက်တွဲ ငလျင်ငယ်များ ဆက်လက်လှုပ်နိုင်သဖြင့် သတိဝီရိယရှိပါ။<br>
+                    • <strong>ဓာတ်ငွေ့ယိုစိမ့်မှု စစ်ဆေးခြင်း:</strong> ဂတ်စ်အိုး သို့မဟုတ် ပိုက်လိုင်းများမှ အနံ့ထွက်နေခြင်း ရှိမရှိ စစ်ဆေးပါ။ မီးခြစ် (သို့) မီးခလုတ်ကို ချက်ချင်း မဖွင့်ပါနှင့်။<br>
+                    • <strong>ပျက်စီးယိုယွင်းနေသော အဆောက်အအုံများ:</strong> အက်ကွဲကြောင်းကြီးများ ဖြစ်နေသော အဆောက်အအုံထဲသို့ ပြန်မဝင်ပါနှင့်။</p>
+                `
+            },
+            bag: {
+                title: "အရေးပေါ်ရိက္ခာနှင့် ထောက်ပံ့ပစ္စည်းအိတ် (Emergency Bag) ပြင်ဆင်နည်း",
+                content: `
+                    <p>အရေးပေါ် အခြေအနေတွင် အိမ်မှ အမြန်ဆုံး သယ်ဆောင်ထွက်ပြေးနိုင်ရန် **Emergency Go-Bag** တစ်ခုကို အသင့်ဆောက်ထားသင့်ပါသည် -</p>
+                    <ul>
+                        <li>သောက်ရေသူးဘူးနှင့် မပုပ်သိုးမည့် အစာခြောက်များ (Energy Bars, Biscuits)</li>
+                        <li>အရေးပေါ် ရှေးဦးသူနာပြု ဆေးဗူး (First Aid Kit) နှင့် ပုံမှန်သောက်ရသည့် ဆေးဝါးများ</li>
+                        <li>လက်နှိပ်ဓာတ်မီး (Flashlight) နှင့် အရန်ဘက်ထရီများ</li>
+                        <li>Power Bank (ဖုန်းအားသွင်းရန်) နှင့် FM Radio</li>
+                        <li>အရေးကြီး စာရွက်စာတမ်းများ (မှတ်ပုံစံမိတ္တူ၊ အိမ်ထောင်စုစာရင်း) ၏ မိတ္တူများ</li>
+                        <li>ငွေသားအနည်းငယ်</li>
+                    </ul>
+                `
+            },
+            home: {
+                title: "အိမ်တွင်း ပစ္စည်းများကို ငလျင်ဒဏ်ခံနိုင်အောင် စီစဉ်ခြင်း",
+                content: `
+                    <p>ငလျင်လှုပ်ချိန်တွင် အိမ်တွင်းပစ္စည်းများ ပြိုကျ၍ ထိခိုက်ဒဏ်ရာရမှု အများဆုံး ဖြစ်တတ်ပါသည်။ ထို့ကြောင့် -</p>
+                    <p>• အိပ်ယာစက်နှင့် ဆိုဖာခုံများအထက်တွင် လေးလံသော ပစ္စည်းများ၊ မှန်ဘောင်များ ချိတ်ဆွဲထားခြင်း မပြုလုပ်ပါနှင့်။<br>
+                    • ဗီရိုမြင့်များကို L-bracket များ သုံး၍ နံရံနှင့် တင်းကျပ်စွာ တပ်ဆင်ပါ။<br>
+                    • မီးဖိုချောင်သုံး ပုလန်၊ ပန်းကန်များကို လုံခြုံသော တံခါးပါသည့် ဗီရိုများထဲတွင်သာ သိမ်းဆည်းပါ။</p>
+                `
+            },
+            outside: {
+                title: "အပြင်ဘက် (သို့) လမ်းပေါ်ရောက်နေစဉ် ငလျင်လှုပ်လျှင်",
+                content: `
+                    <p>အပြင်ဘက်တွင် ရှိနေစဉ် ငလျင်လှုပ်လာပါက အောက်ပါအတိုင်း ဆောင်ရွက်ပါ -</p>
+                    <p>• <strong>လမ်းပေါ် (သို့) အဆောက်အအုံအနီးတွင် ရှိနေပါက:</strong> အဆောက်အအုံများ၊ ဝါယာကြိုးများနှင့် သစ်ပင်ကြီးများအောက်မှ အဝေးသို့ ချက်ချင်းထွက်ခွာပါ။ ကွင်းပြင်ကျယ် (သို့) ပန်းခြံထဲသို့ သွားပါ။<br>
+                    • <strong>ကားမောင်းနေစဉ် ဖြစ်ပါက:</strong> ကားကို လမ်းဘေးဘက်သို့ ဘေးကင်းစွာ ကပ်ရပ်ပါ။ တံတားများ၊ မီးရထားလမ်းများအောက်နှင့် တိုက်ကြီးများအနီးတွင် ရပ်တန့်ခြင်း မပြုလုပ်ပါနှင့်။ ငလျင်ငြိမ်မှသာ ခရီးဆက်ပါ။</p>
+                `
+            }
+        };
+
+        // ဆောင်းပါးဖွင့်ရန် Function
+        function openArticle(key) {
+            const article = articles[key];
+            if (article) {
+                document.getElementById('modalTitle').innerText = article.title;
+                document.getElementById('modalBody').innerHTML = article.content;
+                document.getElementById('articleModal').style.display = 'flex';
+            }
+        }
+
+        // ဆောင်းပါးပိတ်ရန် Function
+        function closeArticle() {
+            document.getElementById('articleModal').style.display = 'none';
+        }
+
+        // Popup ပြင်ပကို နှိပ်လျှင် ပိတ်သွားစေရန်
+        window.onclick = function(event) {
+            let modal = document.getElementById('articleModal');
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>
